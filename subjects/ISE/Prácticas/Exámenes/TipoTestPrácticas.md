@@ -1876,7 +1876,7 @@
 
 312.  ¿Cuál es la distinción clave entre "monitorización" y "alerting" en el contexto de sistemas como Prometheus y Grafana?
     - ( ) Monitorización es la visualización de datos históricos, mientras que alerting es la visualización de datos en tiempo real.
-    - ( ) Monitorización implica la recolección, almacenamiento y visualización de métricas del sistema, mientras que alerting es el proceso de notificar automáticamente a los responsables cuando ciertas condiciones predefinidas (basadas en esas métricas) se cumplen.
+    - (x) Monitorización implica la recolección, almacenamiento y visualización de métricas del sistema, mientras que alerting es el proceso de notificar automáticamente a los responsables cuando ciertas condiciones predefinidas (basadas en esas métricas) se cumplen.
     - ( ) Alerting se refiere a la creación de dashboards, y monitorización a la configuración de los data sources.
     - ( ) Monitorización es pasiva (solo observar datos), mientras que alerting es activa (permite modificar la configuración del sistema remotamente).
 
