@@ -197,19 +197,19 @@ ______
     - (x) They decrease the number of active units contributing to the learning process.
     - ( ) The network takes much longer to train (per epoch).
 
-26. **[Q26.A]** Evaluate whether the following statement is true or false: *You typically use a linear activation function in an output unit for a multiclass classification problem.*
+26. Evaluate whether the following statement is true or false: *You typically use a linear activation function in an output unit for a multiclass classification problem.*
     - ( ) True
     - (x) False
 
-27. **[Q26.B]** Evaluate whether the following statement is true or false: *You typically use cross-entropy loss in a regression problem.*
+27. Evaluate whether the following statement is true or false: *You typically use cross-entropy loss in a regression problem.*
     - ( ) True
     - (x) False
 
-28. **[Q26.C]** Evaluate whether the following statement is true or false: *A convolutional layer is approximately equivariant to translations.*
+28. Evaluate whether the following statement is true or false: *A convolutional layer is approximately equivariant to translations.*
     - (x) True
     - ( ) False
 
-29. **[Q26.D]** Evaluate whether the following statement is true or false: *Pooling helps to make the representation approximately invariant to very small translations of the input.*
+29. Evaluate whether the following statement is true or false: *Pooling helps to make the representation approximately invariant to very small translations of the input.*
     - (x) True
     - ( ) False
 
@@ -245,19 +245,19 @@ ______
     - ( ) Use pooling.
     - (x) All are correct.
 
-35. **[Q32.A]** Evaluate whether the following statement is true or false: *In standard neural network training, gradient descent uses backpropagation.*
+35. Evaluate whether the following statement is true or false: *In standard neural network training, gradient descent uses backpropagation.*
     - (x) True
     - ( ) False
 
-36. **[Q32.B]** Evaluate whether the following statement is true or false: *In standard neural network training, backpropagation uses gradient descent.*
+36. Evaluate whether the following statement is true or false: *In standard neural network training, backpropagation uses gradient descent.*
     - ( ) True
     - (x) False
 
-37. **[Q32.C]** Evaluate whether the following statement is true or false: *The deeper layers of a neural network are typically computing more complex features of the input than the earlier layers.*
+37. Evaluate whether the following statement is true or false: *The deeper layers of a neural network are typically computing more complex features of the input than the earlier layers.*
     - (x) True
     - ( ) False
 
-38. **[Q32.D]** Evaluate whether the following statement is true or false: *The earlier layers of a neural network are typically computing more complex features of the input than the deeper layers.*
+38. Evaluate whether the following statement is true or false: *The earlier layers of a neural network are typically computing more complex features of the input than the deeper layers.*
     - ( ) True
     - (x) False
 
@@ -266,7 +266,7 @@ ______
   <p>Gradient descent is the optimization method for minimizing a loss function using the gradient, while backpropagation is the method for calculating the gradient. Deeper layers compute more complex features than earlier layers.</p>
 </details>
 
-39. The following equations describe batch normalization: <br> \\(\\mu_j = \\frac{1}{N} \\sum_{i=1}^N x_{i,j} \\quad\\text{(Per-channel mean)},\\qquad \\sigma_j^2 = \\frac{1}{N} \\sum_{i=1}^N (x_{i,j} - \\mu_j)^2 \\quad\\text{(Per-channel var)}\\) <br> \\(\\hat{x}_{i,j} = \\frac{x_{i,j} - \\mu_j}{\\sqrt{\\sigma_j^2 + \\varepsilon}} \\quad\\text{(Normalized x)},\\qquad y_{i,j} = \\gamma_j \\hat{x}_{i,j} + \\beta_j \\quad\\text{(Output)}\\) <br> Assuming \\(\\varepsilon = 0\\), what would be the values for \\(\\gamma\\) and \\(\\beta\\) that the network should learn to recover the identity function (\\(y_{i,j} = x_{i,j}\\))?
+39. The following equations describe batch normalization: <br> \\(\\mu\_j = \\frac{1}{N} \\sum\_{i=1}^N x\_{i,j} \\quad\\text{(Per-channel mean)},\\qquad \\sigma\_j^2 = \\frac{1}{N} \\sum\_{i=1}^N (x\_{i,j} - \\mu\_j)^2 \\quad\\text{(Per-channel var)}\\) <br> \\(\\hat{x}\_{i,j} = \\frac{x\_{i,j} - \\mu\_j}{\\sqrt{\\sigma\_j^2 + \\varepsilon}} \\quad\\text{(Normalized x)},\\qquad y\_{i,j} = \\gamma\_j \\hat{x}\_{i,j} + \\beta\_j \\quad\\text{(Output)}\\) <br> Assuming \\(\\varepsilon = 0\\), what would be the values for \\(\\gamma\\) and \\(\\beta\\) that the network should learn to recover the identity function (\\(y\_{i,j} = x\_{i,j}\\))?
     - ( ) \\(\\gamma = 0\\) y \\(\\beta = 1\\)
     - ( ) \\(\\gamma = 1\\) y \\(\\beta = 0\\)
     - (x) \\(\\gamma = \\sigma\\) y \\(\\beta = \\mu\\)
