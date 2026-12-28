@@ -48,7 +48,7 @@
 \DeclareMathOperator{\Res}{Res}
 \renewcommand{\int}{\operatorname{int}}
 
-\usetikzlibrary{arrows.meta, decorations.markings, calc, hobby}
+\usetikzlibrary{arrows.meta, decorations.markings, calc, hobby, shadings}
 
 % Configuración para las flechas
 \tikzset{
@@ -58,10 +58,71 @@
         decoration={markings, mark=at position 0.66 with {\arrow{Stealth}}}}
 }
 
+\usetikzlibrary{decorations.markings,arrows.meta}
 
-\includeonly{
-  Tema_3,
+\tikzset{
+    pol flecha/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.59 with {
+                    \ifnum#1>0
+                        \arrow[scale=1.25, line width=0.9pt]{Straight Barb[length=5pt, width=5.5pt]}
+                    \else
+                        \arrow[scale=1.25, line width=0.9pt]{Straight Barb[length=5pt, width=5.5pt, reversed]}
+                    \fi
+                }
+            }
+        }
+    }
 }
+
+\pgfkeys{
+    /pol/.cd,
+    radio/.store in=\polradio,
+    shiftx/.store in=\polshiftx,
+    shifty/.store in=\polshifty,
+}
+
+\def\polSplitItem#1/#2\relax{\def\polSym{#1}\def\polSign{#2}}
+
+\newcommand{\dibujarPoligono}[3][]{%
+    \begingroup
+    \pgfkeys{/pol/.cd, radio=1.25, shiftx=0, shifty=0, #1}%
+    \begin{scope}[shift={(\polshiftx,\polshifty)}]
+        \def\polN{0}%
+        \foreach \item in {#3}{\xdef\polN{\the\numexpr\polN+1\relax}}%
+        \ifnum\polN=4
+            \def\polAngInit{-135}%
+        \else
+            \def\polAngInit{90}%
+        \fi
+        \foreach \k in {1,...,\polN}{%
+            \pgfmathsetmacro{\ang}{\polAngInit + (\k-1)*(360/\polN)}%
+            \coordinate (polV\k) at (\ang:\polradio);%
+        }%
+        \node at (0,0) {$#2$};%
+        \foreach \item [count=\i] in {#3}{%
+            \pgfmathtruncatemacro{\j}{ifthenelse(\i==\polN, 1, \i+1)}%
+            \expandafter\polSplitItem\item\relax
+            \draw[pol flecha=\polSign] (polV\i) -- (polV\j);%
+            \path (polV\i) -- (polV\j) coordinate[midway] (polMid);%
+            \pgfmathanglebetweenpoints{\pgfpointanchor{polMid}{center}}{\pgfpointorigin}%
+            \ifnum\polSign<0
+                \node at ([shift={(\pgfmathresult+180:0.45)}]polMid) {$\polSym^{-1}$};%
+            \else
+                \node at ([shift={(\pgfmathresult+180:0.38)}]polMid) {$\polSym$};%
+            \fi
+        }%
+    \end{scope}
+    \endgroup
+}
+
+
+% \includeonly{
+%   Tema_3
+% }
 
 \begin{document}
 
