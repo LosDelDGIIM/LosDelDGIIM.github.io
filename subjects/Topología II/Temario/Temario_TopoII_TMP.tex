@@ -78,51 +78,90 @@
     }
 }
 
+\newif\ifpolVertices
+
 \pgfkeys{
     /pol/.cd,
     radio/.store in=\polradio,
     shiftx/.store in=\polshiftx,
     shifty/.store in=\polshifty,
+    vertices/.is if=polVertices,
+    colores vertices/.store in=\polColoresVertices,
+    reset/.style={
+        radio=1.25,
+        shiftx=0,
+        shifty=0,
+        vertices=false,
+        colores vertices={},
+    },
 }
 
 \def\polSplitItem#1/#2\relax{\def\polSym{#1}\def\polSign{#2}}
+\def\polSplitPair#1/#2\relax{\def\polPairK{#1}\def\polPairC{#2}}
+
+\newcommand{\polCheckOneColor}[2]{%
+    \expandafter\polSplitPair#2\relax
+    \ifnum\polPairK=#1\relax
+        \expandafter\gdef\expandafter\polVertexColor\expandafter{\polPairC}%
+    \fi
+}
+
+\newcommand{\polResolverColorVertice}[1]{%
+    \gdef\polVertexColor{white}%
+    \edef\polTmpList{\polColoresVertices}%
+    \ifx\polTmpList\empty\else
+        \foreach \polEntry in \polTmpList {%
+            \edef\polCall{\noexpand\polCheckOneColor{\number\numexpr#1\relax}{\polEntry}}%
+            \polCall
+        }%
+    \fi
+}
 
 \newcommand{\dibujarPoligono}[3][]{%
     \begingroup
-    \pgfkeys{/pol/.cd, radio=1.25, shiftx=0, shifty=0, #1}%
-    \begin{scope}[shift={(\polshiftx,\polshifty)}]
-        \def\polN{0}%
-        \foreach \item in {#3}{\xdef\polN{\the\numexpr\polN+1\relax}}%
-        \ifnum\polN=4
-            \def\polAngInit{-135}%
-        \else
-            \def\polAngInit{90}%
-        \fi
-        \foreach \k in {1,...,\polN}{%
-            \pgfmathsetmacro{\ang}{\polAngInit + (\k-1)*(360/\polN)}%
-            \coordinate (polV\k) at (\ang:\polradio);%
-        }%
-        \node at (0,0) {$#2$};%
-        \foreach \item [count=\i] in {#3}{%
-            \pgfmathtruncatemacro{\j}{ifthenelse(\i==\polN, 1, \i+1)}%
-            \expandafter\polSplitItem\item\relax
-            \draw[pol flecha=\polSign] (polV\i) -- (polV\j);%
-            \path (polV\i) -- (polV\j) coordinate[midway] (polMid);%
-            \pgfmathanglebetweenpoints{\pgfpointanchor{polMid}{center}}{\pgfpointorigin}%
-            \ifnum\polSign<0
-                \node at ([shift={(\pgfmathresult+180:0.45)}]polMid) {$\polSym^{-1}$};%
+        \pgfkeys{/pol/.cd, reset, #1}%
+        \begin{scope}[shift={(\polshiftx,\polshifty)}]
+            \def\polN{0}%
+            \foreach \item in {#3}{\xdef\polN{\the\numexpr\polN+1\relax}}%
+            \ifnum\polN=4
+                \def\polAngInit{-135}%
             \else
-                \node at ([shift={(\pgfmathresult+180:0.38)}]polMid) {$\polSym$};%
+                \def\polAngInit{90}%
             \fi
-        }%
-    \end{scope}
+            \foreach \k in {1,...,\polN}{%
+                \pgfmathsetmacro{\ang}{\polAngInit + (\k-1)*(360/\polN)}%
+                \coordinate (polV\k) at (\ang:\polradio);%
+            }%
+            \node at (0,0) {$#2$};%
+            \foreach \item [count=\i] in {#3}{%
+                \pgfmathtruncatemacro{\j}{ifthenelse(\i==\polN, 1, \i+1)}%
+                \expandafter\polSplitItem\item\relax
+                \draw[pol flecha=\polSign] (polV\i) -- (polV\j);%
+                \path (polV\i) -- (polV\j) coordinate[midway] (polMid);%
+                \pgfmathanglebetweenpoints{\pgfpointanchor{polMid}{center}}{\pgfpointorigin}%
+                \ifnum\polSign<0
+                    \node at ([shift={(\pgfmathresult+180:0.45)}]polMid) {$\polSym^{-1}$};%
+                \else
+                    \node at ([shift={(\pgfmathresult+180:0.38)}]polMid) {$\polSym$};%
+                \fi
+            }%
+            \foreach \k in {1,...,\polN}{%
+                \pgfmathsetmacro{\ang}{\polAngInit + (\k-1)*(360/\polN)}%
+                \polResolverColorVertice{\k}%
+                \filldraw[fill=\polVertexColor, draw=black] (polV\k) circle (2.2pt);%
+                \ifpolVertices
+                    \node[font=\footnotesize] at (\ang:\polradio + 0.30) {$v_{\k}$};%
+                \fi
+            }%
+        \end{scope}
     \endgroup
 }
 
 
-% \includeonly{
-%   Tema_3
-% }
+\includeonly{
+  % Tema_3,
+  Relacion3
+}
 
 \begin{document}
 
